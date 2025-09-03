@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PTSC LSPET - BIM 5D Management System</title>
+    <link rel="icon" type="image/x-icon" href="ptsc_logo.ico">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="logo">
+                <img src="Logo_PTSC new.jpg" alt="PTSC Logo">
+            </div>
+            <div class="project-title">
+                <h1>PTSC LSPET - BIM 5D Management</h1>
+                <span class="project-subtitle">Long Son Ethanol Production Facility</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-profile">
+                <i class="fas fa-user-circle"></i>
+                <span>Admin</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar" id="sidebar">
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item active" data-view="dashboard">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span class="nav-text">Tổng quan</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-view="viewer">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-cube"></i>
+                            <span class="nav-text">Xem 3D</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-view="timeline">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-project-diagram"></i>
+                            <span class="nav-text">Tiến độ</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-view="reports">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-chart-bar"></i>
+                            <span class="nav-text">Báo cáo</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-view="settings">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-cog"></i>
+                            <span class="nav-text">Cài đặt</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="view active" id="dashboard-view">
+                <div class="view-header">
+                    <h2>Tổng quan dự án</h2>
+                    <p class="view-description">Thống kê và tình hình tổng quan dự án PTSC LSPET</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-cubes"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>2,847</h3>
+                            <p>Tổng số elements</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>65%</h3>
+                            <p>Tiến độ thi công</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>$125M</h3>
+                            <p>Tổng ngân sách</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>4 tháng</h3>
+                            <p>Thời gian còn lại</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-content">
+                    <div class="chart-section">
+                        <div class="chart-card">
+                            <h3>Tiến độ theo giai đoạn</h3>
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="progressChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Phân bố ngân sách</h3>
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="budgetChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="activity-section">
+                        <div class="activity-card">
+                            <h3>Hoạt động gần đây</h3>
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-icon progress">
+                                        <i class="fas fa-hammer"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <p>Beam HN-A80-AS.2-B.9 installation completed</p>
+                                        <span class="activity-date">03/09/2025</span>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon model">
+                                        <i class="fas fa-cube"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <p>IFC model updated with latest revisions</p>
+                                        <span class="activity-date">02/09/2025</span>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon milestone">
+                                        <i class="fas fa-flag"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <p>Monthly progress review completed</p>
+                                        <span class="activity-date">01/09/2025</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="view" id="viewer-view">
+                <div class="view-header">
+                    <h2>Xem mô hình 3D</h2>
+                    <p class="view-description">Tải và xem mô hình IFC 3D của dự án</p>
+                </div>
+
+                <div class="viewer-container">
+                    <div class="viewer-controls">
+                        <div class="control-group">
+                            <button class="btn btn--primary" id="uploadBtn">
+                                <i class="fas fa-upload"></i>
+                                Tải file IFC
+                            </button>
+                            <input type="file" id="fileInput" accept=".ifc" style="display: none;">
+                        </div>
+                        <div class="control-group">
+                            <button class="btn btn--outline">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                            <button class="btn btn--outline">
+                                <i class="fas fa-search-minus"></i>
+                            </button>
+                            <button class="btn btn--outline">
+                                <i class="fas fa-home"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="viewer-main">
+                        <div class="viewer-area">
+                            <div class="viewer-placeholder">
+                                <i class="fas fa-cube fa-3x"></i>
+                                <h3>IFC Viewer sẽ được tích hợp tại đây</h3>
+                                <p>Tải file IFC để xem mô hình 3D</p>
+                            </div>
+                        </div>
+                        <div class="properties-panel">
+                            <h3>Thuộc tính Element</h3>
+                            <div class="properties-content">
+                                <p class="no-selection">Chọn một element để xem thuộc tính</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="view" id="timeline-view">
+                <div class="view-header">
+                    <h2>Tiến độ & Lịch trình</h2>
+                    <p class="view-description">Theo dõi tiến độ thi công theo từng giai đoạn</p>
+                </div>
+
+                <div class="timeline-controls">
+                    <button class="btn btn--primary">
+                        <i class="fas fa-play"></i>
+                        Phát
+                    </button>
+                    <button class="btn btn--outline">
+                        <i class="fas fa-pause"></i>
+                        Tạm dừng
+                    </button>
+                    <div class="timeline-slider">
+                        <input type="range" min="0" max="100" value="65" class="slider">
+                    </div>
+                </div>
+
+                <div class="phases-grid">
+                    <div class="phase-card completed">
+                        <div class="phase-header">
+                            <h3>Móng</h3>
+                            <span class="phase-status">Hoàn thành</span>
+                        </div>
+                        <div class="phase-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 100%"></div>
+                            </div>
+                            <span class="progress-text">100%</span>
+                        </div>
+                    </div>
+
+                    <div class="phase-card in-progress">
+                        <div class="phase-header">
+                            <h3>Kết cấu</h3>
+                            <span class="phase-status">Đang thi công</span>
+                        </div>
+                        <div class="phase-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 85%"></div>
+                            </div>
+                            <span class="progress-text">85%</span>
+                        </div>
+                    </div>
+
+                    <div class="phase-card in-progress">
+                        <div class="phase-header">
+                            <h3>MEP</h3>
+                            <span class="phase-status">Đang thi công</span>
+                        </div>
+                        <div class="phase-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 45%"></div>
+                            </div>
+                            <span class="progress-text">45%</span>
+                        </div>
+                    </div>
+
+                    <div class="phase-card planned">
+                        <div class="phase-header">
+                            <h3>Hoàn thiện</h3>
+                            <span class="phase-status">Kế hoạch</span>
+                        </div>
+                        <div class="phase-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 10%"></div>
+                            </div>
+                            <span class="progress-text">10%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="view" id="reports-view">
+                <div class="view-header">
+                    <h2>Báo cáo & Phân tích</h2>
+                    <p class="view-description">Thống kê và báo cáo chi tiết dự án</p>
+                </div>
+
+                <div class="reports-content">
+                    <div class="report-actions">
+                        <button class="btn btn--primary">
+                            <i class="fas fa-download"></i>
+                            Xuất báo cáo
+                        </button>
+                        <select class="form-control">
+                            <option>Tất cả elements</option>
+                            <option>Beam</option>
+                            <option>Column</option>
+                            <option>Plate</option>
+                        </select>
+                    </div>
+
+                    <div class="elements-table">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Loại</th>
+                                    <th>Tên</th>
+                                    <th>Vật liệu</th>
+                                    <th>Khối lượng</th>
+                                    <th>Trạng thái</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>3SP4eHnDXBwOKkbIzDucEC</td>
+                                    <td>Member</td>
+                                    <td>HN-A80-AS.1-RB.3</td>
+                                    <td>STEEL/DUMMY</td>
+                                    <td>0.0015 T</td>
+                                    <td><span class="status status--success">Đã lắp</span></td>
+                                </tr>
+                                <tr>
+                                    <td>36vSuCUAv4gOcm1WgbWSTV</td>
+                                    <td>Beam</td>
+                                    <td>HN-A80-AS.1-RB.5</td>
+                                    <td>STEEL/DUMMY</td>
+                                    <td>0.0015 T</td>
+                                    <td><span class="status status--success">Đã lắp</span></td>
+                                </tr>
+                                <tr>
+                                    <td>2PQqYoET58BOzj3eBASeUk</td>
+                                    <td>Plate</td>
+                                    <td>HN-A80-AS.2-PL.39</td>
+                                    <td>STEEL/S355</td>
+                                    <td>3.78 T</td>
+                                    <td><span class="status status--warning">Gia công</span></td>
+                                </tr>
+                                <tr>
+                                    <td>0PPq8KyHT7WOF_Jq88e$j0</td>
+                                    <td>Beam</td>
+                                    <td>HN-A80-AS.2-B.9</td>
+                                    <td>STEEL/S355</td>
+                                    <td>15.98 T</td>
+                                    <td><span class="status status--info">Kế hoạch</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="view" id="settings-view">
+                <div class="view-header">
+                    <h2>Cài đặt dự án</h2>
+                    <p class="view-description">Cấu hình và thiết lập dự án</p>
+                </div>
+
+                <div class="settings-content">
+                    <div class="settings-section">
+                        <h3>Thông tin dự án</h3>
+                        <div class="form-group">
+                            <label class="form-label">Tên dự án</label>
+                            <input type="text" class="form-control" value="PTSC LSPET">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Vị trí</label>
+                            <input type="text" class="form-control" value="Vietnam">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Ngày bắt đầu</label>
+                            <input type="date" class="form-control" value="2025-01-01">
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>Cài đặt hiển thị</h3>
+                        <div class="form-group">
+                            <label class="form-label">Theme</label>
+                            <select class="form-control">
+                                <option selected>Tối (Dark)</option>
+                                <option>Sáng (Light)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <img src="ptsc_logo.ico" alt="PTSC Favicon" class="footer-logo">
+            <p>&copy; 2025 PTSC LSPET - BIM 5D Management System. Phát triển bởi PTSC.</p>
+        </div>
+    </footer>
+
+    <div class="modal hidden" id="uploadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Tải file IFC</h3>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt fa-3x"></i>
+                    <h4>Kéo thả file IFC vào đây</h4>
+                    <p>hoặc click để chọn file</p>
+                    <button class="btn btn--primary">Chọn file</button>
+                </div>
+                <div class="file-info hidden" id="fileInfo">
+                    <h4>Thông tin file:</h4>
+                    <p id="fileName"></p>
+                    <p id="fileSize"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
